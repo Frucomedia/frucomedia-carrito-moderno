@@ -9,6 +9,9 @@ Requisitos: WordPress 6.0+, WooCommerce 7.0+, PHP 7.4+.
 2. WordPress → Plugins → Añadir nuevo → Subir plugin → activar.
 3. Ajustes en **WooCommerce → Carrito moderno**. Vacía la caché (WP Rocket, Cloudflare…).
 
+## Checkout sin distracciones
+Opción en **WooCommerce → Carrito moderno** (desactivada por defecto). En el checkout y en el pago de pedidos pendientes, el plugin usa su plantilla `templates/checkout-clean.php`: cabecera mínima (volver al carrito, logo, pago seguro), el contenido de la página tal cual (shortcode, Elementor o WPBakery) y un footer con enlaces legales. Los enlaces se eligen en **Apariencia → Menús → Gestionar ubicaciones → «Checkout sin distracciones: footer»**. El carrito y «Pedido recibido» no cambian.
+
 Si la web tenía «Pataliebres Modern Cart», se desactiva solo al activar este y conserva los ajustes. Después puedes borrarlo.
 
 ## Actualizaciones

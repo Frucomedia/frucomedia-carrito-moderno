@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.5.0
+- **Checkout sin distracciones** (opción, desactivada por defecto): en el checkout y en el pago de pedidos pendientes se sustituyen la cabecera y el footer del tema por unos mínimos, como en Shopify: «‹ Volver al carrito», logo centrado y «Pago seguro»; abajo, enlaces legales y ©. El carrito y «Pedido recibido» no cambian.
+- Funciona con el checkout rediseñado del plugin y con el widget «Finalizar compra» de Elementor Pro.
+- Logo configurable (por defecto, el logo del sitio). Enlaces del footer desde la ubicación de menú «Checkout sin distracciones: footer» (si no hay menú: condiciones y privacidad).
+- En esa página no se cargan los popups de Popup Maker y se ocultan la barra de avisos (WPFront) y el botón flotante del carrito. Se mantienen el banner de cookies y el botón de WhatsApp.
+- Responsive revisado de 320 px a 1920 px: en móvil la cabecera queda en una sola fila (flecha, logo, candado).
+
 ## 1.4.0
 - Nuevo nombre: **Frucomedia Carrito Moderno** (sustituye a «Pataliebres Modern Cart»; al activarlo se desactiva el antiguo y se conservan los ajustes).
 - Actualizaciones desde GitHub: aviso de nueva versión en Plugins y actualización con un clic.
