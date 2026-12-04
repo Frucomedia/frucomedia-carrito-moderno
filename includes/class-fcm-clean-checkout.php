@@ -196,7 +196,7 @@ class FCM_Clean_Checkout {
 		$text = str_replace(
 			array( '[url]', '{url}', '{site}', '{title}' ),
 			array( esc_url_raw( $here ), esc_url_raw( $here ), get_bloginfo( 'name' ), wp_strip_all_tags( get_the_title() ) ),
-			wp_strip_all_tags( $text )
+			wp_strip_all_tags( preg_replace( '#<br\s*/?>|\r\n|\r#i', "\n", $text ) )
 		);
 		$url = 'https://wa.me/' . $number . ( '' !== trim( $text ) ? '?text=' . rawurlencode( $text ) : '' );
 		return (string) apply_filters( 'fcm_clean_checkout_whatsapp_url', $url );
