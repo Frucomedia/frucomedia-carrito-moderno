@@ -196,7 +196,7 @@ class FCM_Clean_Checkout {
 		$text = str_replace(
 			array( '[url]', '{url}', '{site}', '{title}' ),
 			array( esc_url_raw( $here ), esc_url_raw( $here ), get_bloginfo( 'name' ), wp_strip_all_tags( get_the_title() ) ),
-			wp_strip_all_tags( $text )
+			wp_strip_all_tags( preg_replace( '#<br\s*/?>|\r\n|\r#i', "\n", $text ) )
 		);
 		$url = 'https://wa.me/' . $number . ( '' !== trim( $text ) ? '?text=' . rawurlencode( $text ) : '' );
 		return (string) apply_filters( 'fcm_clean_checkout_whatsapp_url', $url );
@@ -207,7 +207,12 @@ class FCM_Clean_Checkout {
 		if ( ! $url ) {
 			return '';
 		}
-		return '<a class="fcm-clean-wa" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">'
+		// esc_url() borraría %0A (los saltos de línea del mensaje). La URL solo lleva https://wa.me/, dígitos y el texto
+		// ya codificado con rawurlencode(), así que se valida con un patrón estricto y se escapa como atributo.
+		if ( ! preg_match( '#^https://wa\.me/\d{8,15}(\?text=[A-Za-z0-9%._~-]*)?$#', $url ) ) {
+			return '';
+		}
+		return '<a class="fcm-clean-wa" href="' . esc_attr( $url ) . '" target="_blank" rel="noopener noreferrer">'
 			. '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg>'
 			. '<span>' . esc_html__( 'Questions about your order? Message us', 'frucomedia-carrito-moderno' ) . '</span>'
 			. '<span class="screen-reader-text"> ' . esc_html__( '(WhatsApp, opens in a new tab)', 'frucomedia-carrito-moderno' ) . '</span>'

@@ -110,8 +110,9 @@ class FCM_Updater {
 			}
 		}
 
-		// Si GitHub falla, se guarda un resultado vacío 1 h para no repetir la llamada en cada carga.
-		set_site_transient( self::CACHE_KEY, $data ? $data : array(), $data ? self::CACHE_TTL : HOUR_IN_SECONDS );
+		// Si GitHub falla o la release aún no tiene el ZIP (la Action tarda un minuto en adjuntarlo), se guarda un
+		// resultado vacío solo 10 min, para no repetir la llamada en cada carga ni quedarse sin ver la versión nueva.
+		set_site_transient( self::CACHE_KEY, $data ? $data : array(), $data ? self::CACHE_TTL : 10 * MINUTE_IN_SECONDS );
 		return $data;
 	}
 
