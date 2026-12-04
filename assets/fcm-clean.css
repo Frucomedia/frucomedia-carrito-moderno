@@ -7,17 +7,22 @@ body.fcm-clean-checkout {
 	--fcm-clean-bg: #fff;
 	--fcm-clean-pad: clamp(16px, 4vw, 32px);
 	--fcm-clean-max: 1240px;
+	position: static !important; /* Bridge pone body relative: en móvil movería la barra de administración encima de la cabecera. */
 	margin: 0;
 	padding: 0;
 	background: var(--fcm-clean-bg);
 	overflow-x: clip;
-	/* Footer siempre abajo aunque el contenido sea corto. */
+	/* Footer siempre abajo aunque el contenido sea corto (descontando la barra de administración). */
 	display: flex;
 	flex-direction: column;
-	min-height: 100vh;
-	min-height: 100dvh;
+	min-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px));
+	min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
 }
 body.fcm-clean-checkout > * { flex-shrink: 0; }
+/* Barra de administración: algunos temas (Bridge) quitan el margen que añade WordPress. Mismo valor que el de
+   WordPress con !important, así no se suma dos veces en los temas que sí lo dejan. */
+html:has(> body.fcm-clean-checkout.admin-bar) { margin-top: 32px !important; }
+@media screen and (max-width: 782px) { html:has(> body.fcm-clean-checkout.admin-bar) { margin-top: 46px !important; } }
 body.fcm-clean-checkout .fcm-clean-header,
 body.fcm-clean-checkout .fcm-clean-header *,
 body.fcm-clean-checkout .fcm-clean-footer,
@@ -86,7 +91,9 @@ body.fcm-clean-checkout .fcm-clean-secure__label { overflow: hidden; text-overfl
 /* ------------------------------------------------------------------ */
 /* Contenido                                                          */
 /* ------------------------------------------------------------------ */
-body.fcm-clean-checkout .fcm-clean-main { display: block; flex: 1 0 auto; width: 100%; margin: 0; padding: clamp(20px, 4vw, 40px) 0 clamp(32px, 6vw, 64px); }
+/* position + clip: contienen los <select> ocultos de select2 (posición absoluta) y cualquier desborde del contenido,
+   sin crear un contenedor de scroll (no rompe elementos «sticky»). */
+body.fcm-clean-checkout .fcm-clean-main { position: relative; overflow-x: clip; display: block; flex: 1 0 auto; width: 100%; margin: 0; padding: clamp(20px, 4vw, 40px) 0 clamp(32px, 6vw, 64px); }
 body.fcm-clean-checkout .fcm-clean-content { width: 100%; max-width: var(--fcm-clean-max); margin: 0 auto; padding: 0 var(--fcm-clean-pad); }
 /* Elementor ya trae sus propios contenedores y márgenes: no duplicar el padding lateral. */
 body.fcm-clean-checkout .fcm-clean-content:has(> .elementor) { padding-left: 0; padding-right: 0; }
@@ -123,7 +130,8 @@ body.fcm-clean-checkout .fcm-clean-copy { margin: 0 !important; padding: 0; colo
 	body.fcm-clean-checkout .fcm-clean-logo img,
 	body.fcm-clean-checkout .fcm-clean-logo .fcm-clean-logo__img { max-height: 38px !important; }
 	body.fcm-clean-checkout .fcm-clean-logo__text { font-size: 17px; }
-	body.fcm-clean-checkout .fcm-clean-footer__inner { flex-direction: column; justify-content: center; text-align: center; }
+	/* Abajo queda sitio para los botones flotantes (WhatsApp, reCAPTCHA) y no tapan el ©. */
+	body.fcm-clean-checkout .fcm-clean-footer__inner { flex-direction: column; justify-content: center; text-align: center; padding-bottom: 88px; }
 	body.fcm-clean-checkout .fcm-clean-links { justify-content: center; }
 }
 /* Móvil estrecho: solo iconos a los lados (los textos siguen ahí para lectores de pantalla). */
