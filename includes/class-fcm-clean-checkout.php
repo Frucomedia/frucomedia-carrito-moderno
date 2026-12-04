@@ -150,7 +150,8 @@ class FCM_Clean_Checkout {
 			$links[] = array( get_permalink( $terms ), get_the_title( $terms ) );
 		}
 		$privacy = get_privacy_policy_url();
-		if ( $privacy ) {
+		// Algunas webs tienen la misma página como condiciones y como privacidad: no repetir el enlace.
+		if ( $privacy && ( ! $links || untrailingslashit( $links[0][0] ) !== untrailingslashit( $privacy ) ) ) {
 			$pid     = (int) get_option( 'wp_page_for_privacy_policy' );
 			$links[] = array( $privacy, $pid ? get_the_title( $pid ) : __( 'Privacy Policy' ) );
 		}
