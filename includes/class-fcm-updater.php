@@ -26,7 +26,8 @@ class FCM_Updater {
 		add_filter( 'plugins_api', array( __CLASS__, 'details' ), 10, 3 );
 		add_filter( 'http_request_args', array( __CLASS__, 'auth_download' ), 10, 2 );
 		add_action( 'upgrader_process_complete', array( __CLASS__, 'flush' ), 10, 0 );
-		add_action( 'load-update-core.php', array( __CLASS__, 'maybe_flush_on_force_check' ) );
+		// Prioridad 1: WordPress comprueba actualizaciones en este mismo gancho con prioridad 10; hay que vaciar la caché antes.
+		add_action( 'load-update-core.php', array( __CLASS__, 'maybe_flush_on_force_check' ), 1 );
 	}
 
 	/** «usuario/repositorio» validado; vacío si no está configurado. */
