@@ -54,6 +54,7 @@ $fcm_back = FCM_Clean_Checkout::back_link();
 
 <div class="fcm-clean-footer" role="contentinfo">
 	<div class="fcm-clean-footer__inner">
+		<?php echo FCM_Clean_Checkout::whatsapp_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- escapado al construirlo. ?>
 		<?php echo FCM_Clean_Checkout::footer_links_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- menú de WordPress / escapado al construirlo. ?>
 		<p class="fcm-clean-copy">&copy; <?php echo esc_html( wp_date( 'Y' ) . ' ' . get_bloginfo( 'name' ) ); ?></p>
 	</div>

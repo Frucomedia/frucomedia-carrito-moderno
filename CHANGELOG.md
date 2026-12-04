@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.6.0
+- Checkout sin distracciones: **en móvil, el WhatsApp pasa al footer** como enlace «¿Dudas con tu pedido? Escríbenos», encima del menú, y desaparece la burbuja flotante. En escritorio la burbuja sigue igual. El número y el mensaje salen de Click to Chat; si no está instalado, de un número nuevo en los ajustes. Se puede desactivar.
+- Carrito en móvil: la burbuja de WhatsApp (Click to Chat) pasa a la izquierda y por encima de la barra fija, para no tapar «Finalizar compra» ni el total; cuando la barra se esconde, baja a su sitio.
+
 ## 1.5.1
 - Checkout sin distracciones, ajustes tras probarlo en Bridge:
   - Sin scroll horizontal en móvil (los selectores de país/provincia de select2 se salían del ancho).
