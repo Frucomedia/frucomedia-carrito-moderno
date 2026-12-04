@@ -7,6 +7,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
+msgid "(WhatsApp, opens in a new tab)"
+msgstr "(WhatsApp, se abre en una pestaña nueva)"
+
 #, php-format
 msgid "100% secure, encrypted payment"
 msgstr "Pago 100% seguro y cifrado"
@@ -120,6 +123,9 @@ msgstr "Importe mínimo (opcional):"
 msgid "Modern Cart"
 msgstr "Carrito moderno"
 
+msgid "On mobile, show the WhatsApp link in the footer instead of the floating bubble"
+msgstr "En móvil, mostrar el enlace de WhatsApp en el footer en lugar de la burbuja flotante"
+
 msgid "On the checkout, replace the theme header and footer with a minimal one (logo, back to cart and secure payment)"
 msgstr "En el checkout, sustituir la cabecera y el footer del tema por unos mínimos (logo, volver al carrito y pago seguro)"
 
@@ -143,6 +149,9 @@ msgstr "Combina con"
 
 msgid "Progress towards free shipping"
 msgstr "Progreso hasta el envío gratis"
+
+msgid "Questions about your order? Message us"
+msgstr "¿Dudas con tu pedido? Escríbenos"
 
 msgid "Recommendations"
 msgstr "Recomendaciones"
@@ -218,6 +227,12 @@ msgstr "Útil si el icono del carrito de tu cabecera no abre el panel."
 
 msgid "Uses each product's “Cross-sells” (Product data → Linked products)."
 msgstr "Usa las «Ventas cruzadas» de cada producto (Datos del producto → Productos enlazados)."
+
+msgid "Uses the number from Click to Chat; if that plugin is not installed, the number below is used."
+msgstr "Usa el número de Click to Chat; si ese plugin no está instalado, se usa el número de abajo."
+
+msgid "WhatsApp number (with country code, digits only)"
+msgstr "Número de WhatsApp (con prefijo del país, solo dígitos)"
 
 #, php-format
 msgid "You're %s away from free shipping"

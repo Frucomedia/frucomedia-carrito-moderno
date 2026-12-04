@@ -3,7 +3,7 @@
  * Plugin Name:       Frucomedia Carrito Moderno
  * Plugin URI:        https://github.com/Frucomedia/frucomedia-carrito-moderno
  * Description:       Carrito lateral, barra de envío gratis, recomendaciones en el carrito y rediseño del carrito y el checkout clásicos de WooCommerce, pensado para móvil.
- * Version:           1.5.1
+ * Version:           1.6.0
  * Author:            Frucomedia
  * Author URI:        https://www.frucomedia.com
  * Requires at least: 6.0
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FCM_VERSION', '1.5.1' );
+define( 'FCM_VERSION', '1.6.0' );
 // Repositorio de GitHub del que se descargan las actualizaciones («usuario/repositorio»).
 if ( ! defined( 'FCM_GITHUB_REPO' ) ) {
 	define( 'FCM_GITHUB_REPO', 'Frucomedia/frucomedia-carrito-moderno' );

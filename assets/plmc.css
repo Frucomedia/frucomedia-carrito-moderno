@@ -278,6 +278,10 @@ body.plmc-cart .woocommerce-shipping-destination, body.plmc-checkout .woocommerc
 	body.plmc-cart .plmc-sticky-cta__total small { display: none; }
 	body.plmc-cart .plmc-sticky-cta .plmc-btn { flex: none; }
 	body.plmc-cart { padding-bottom: 76px; }
+	/* Burbuja de WhatsApp (Click to Chat): a la izquierda y por encima de la barra fija, para no tapar «Finalizar compra»
+	   ni el total. Cuando la barra se esconde, baja a su sitio. */
+	body.plmc-cart:has(.plmc-sticky-cta) #ht-ctc-chat { right: auto !important; left: 15px !important; bottom: calc(84px + env(safe-area-inset-bottom)) !important; transition: bottom .25s ease; }
+	body.plmc-cart:has(.plmc-sticky-cta.is-hidden) #ht-ctc-chat { bottom: 15px !important; }
 }
 
 /* ================================================================== */

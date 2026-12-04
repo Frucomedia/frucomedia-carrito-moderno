@@ -33,6 +33,8 @@ class FCM_Settings {
 			'accent'            => '#111111',
 			'clean_checkout'    => 0,
 			'clean_logo'        => 0,
+			'clean_whatsapp'    => 1,
+			'whatsapp_number'   => '',
 		);
 	}
 
@@ -92,7 +94,7 @@ class FCM_Settings {
 	public static function sanitize( $input ) {
 		$input = is_array( $input ) ? $input : array();
 		$out   = array();
-		$bools = array( 'drawer', 'drawer_auto_open', 'stay_on_page', 'hide_added_notice', 'floating_button', 'shipping_bar', 'upsells', 'upsells_related', 'cart_style', 'checkout_style', 'steps', 'theme_strings', 'clean_checkout' );
+		$bools = array( 'drawer', 'drawer_auto_open', 'stay_on_page', 'hide_added_notice', 'floating_button', 'shipping_bar', 'upsells', 'upsells_related', 'cart_style', 'checkout_style', 'steps', 'theme_strings', 'clean_checkout', 'clean_whatsapp' );
 
 		foreach ( $bools as $b ) {
 			$out[ $b ] = empty( $input[ $b ] ) ? 0 : 1;
@@ -115,6 +117,10 @@ class FCM_Settings {
 
 		$logo              = isset( $input['clean_logo'] ) ? absint( $input['clean_logo'] ) : 0;
 		$out['clean_logo'] = ( $logo && wp_attachment_is_image( $logo ) ) ? $logo : 0;
+
+		// Solo dígitos, con prefijo internacional (p. ej. 34600000000).
+		$wa                     = isset( $input['whatsapp_number'] ) ? preg_replace( '/\D+/', '', (string) $input['whatsapp_number'] ) : '';
+		$out['whatsapp_number'] = ( strlen( $wa ) >= 8 && strlen( $wa ) <= 15 ) ? $wa : '';
 
 		$el                    = isset( $input['elementor_cart'] ) ? sanitize_key( $input['elementor_cart'] ) : 'all';
 		$out['elementor_cart'] = in_array( $el, array( 'all', 'side', 'off' ), true ) ? $el : 'all';
@@ -204,6 +210,11 @@ class FCM_Settings {
 							<button type="button" class="button" id="fcm-logo-pick" data-title="<?php esc_attr_e( 'Checkout logo', 'frucomedia-carrito-moderno' ); ?>"><?php esc_html_e( 'Choose image', 'frucomedia-carrito-moderno' ); ?></button>
 							<button type="button" class="button-link" id="fcm-logo-clear" <?php echo $logo ? '' : 'style="display:none"'; ?>><?php esc_html_e( 'Remove', 'frucomedia-carrito-moderno' ); ?></button>
 							<p class="description"><?php esc_html_e( 'Optional. If empty, the site logo (Appearance → Customize) is used, or the site name.', 'frucomedia-carrito-moderno' ); ?></p>
+							<div style="margin-top:12px">
+								<?php self::checkbox( 'clean_whatsapp', __( 'On mobile, show the WhatsApp link in the footer instead of the floating bubble', 'frucomedia-carrito-moderno' ), __( 'Uses the number from Click to Chat; if that plugin is not installed, the number below is used.', 'frucomedia-carrito-moderno' ) ); ?>
+								<p><label><?php esc_html_e( 'WhatsApp number (with country code, digits only)', 'frucomedia-carrito-moderno' ); ?><br>
+								<input type="text" inputmode="numeric" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[whatsapp_number]" value="<?php echo esc_attr( self::get( 'whatsapp_number' ) ); ?>" placeholder="34600000000"></label></p>
+							</div>
 							<p class="description">
 								<?php
 								printf(

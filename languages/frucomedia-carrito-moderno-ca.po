@@ -7,6 +7,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
+msgid "(WhatsApp, opens in a new tab)"
+msgstr "(WhatsApp, s'obre en una pestanya nova)"
+
 #, php-format
 msgid "100% secure, encrypted payment"
 msgstr "Pagament 100% segur i xifrat"
@@ -120,6 +123,9 @@ msgstr "Import mínim (opcional):"
 msgid "Modern Cart"
 msgstr "Cistella moderna"
 
+msgid "On mobile, show the WhatsApp link in the footer instead of the floating bubble"
+msgstr "Al mòbil, mostra l'enllaç de WhatsApp al peu en lloc de la bombolla flotant"
+
 msgid "On the checkout, replace the theme header and footer with a minimal one (logo, back to cart and secure payment)"
 msgstr "Al pagament, substitueix la capçalera i el peu del tema per uns de mínims (logotip, tornar a la cistella i pagament segur)"
 
@@ -143,6 +149,9 @@ msgstr "Combina-ho amb"
 
 msgid "Progress towards free shipping"
 msgstr "Progrés fins a l'enviament gratuït"
+
+msgid "Questions about your order? Message us"
+msgstr "Dubtes amb la comanda? Escriu-nos"
 
 msgid "Recommendations"
 msgstr "Recomanacions"
@@ -218,6 +227,12 @@ msgstr "Útil si la icona de la cistella de la capçalera no obre el panell."
 
 msgid "Uses each product's “Cross-sells” (Product data → Linked products)."
 msgstr "Fa servir les «Vendes creuades» de cada producte (Dades del producte → Productes enllaçats)."
+
+msgid "Uses the number from Click to Chat; if that plugin is not installed, the number below is used."
+msgstr "Fa servir el número de Click to Chat; si aquest plugin no està instal·lat, es fa servir el número de sota."
+
+msgid "WhatsApp number (with country code, digits only)"
+msgstr "Número de WhatsApp (amb el prefix del país, només dígits)"
 
 #, php-format
 msgid "You're %s away from free shipping"

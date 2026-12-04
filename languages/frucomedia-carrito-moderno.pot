@@ -3,6 +3,9 @@ msgstr ""
 "Project-Id-Version: Frucomedia Carrito Moderno\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 
+msgid "(WhatsApp, opens in a new tab)"
+msgstr ""
+
 msgid "100% secure, encrypted payment"
 msgstr ""
 
@@ -115,6 +118,9 @@ msgstr ""
 msgid "Modern Cart"
 msgstr ""
 
+msgid "On mobile, show the WhatsApp link in the footer instead of the floating bubble"
+msgstr ""
+
 msgid "On the checkout, replace the theme header and footer with a minimal one (logo, back to cart and secure payment)"
 msgstr ""
 
@@ -137,6 +143,9 @@ msgid "Pairs well with"
 msgstr ""
 
 msgid "Progress towards free shipping"
+msgstr ""
+
+msgid "Questions about your order? Message us"
 msgstr ""
 
 msgid "Recommendations"
@@ -212,6 +221,12 @@ msgid "Useful if your header cart icon doesn't open the panel."
 msgstr ""
 
 msgid "Uses each product's “Cross-sells” (Product data → Linked products)."
+msgstr ""
+
+msgid "Uses the number from Click to Chat; if that plugin is not installed, the number below is used."
+msgstr ""
+
+msgid "WhatsApp number (with country code, digits only)"
 msgstr ""
 
 msgid "You're %s away from free shipping"

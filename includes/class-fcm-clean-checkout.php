@@ -75,6 +75,9 @@ class FCM_Clean_Checkout {
 	public static function body_class( $classes ) {
 		if ( self::is_active_here() ) {
 			$classes[] = 'fcm-clean-checkout';
+			if ( self::whatsapp_url() ) {
+				$classes[] = 'fcm-clean-has-wa';
+			}
 		}
 		return $classes;
 	}
@@ -159,5 +162,55 @@ class FCM_Clean_Checkout {
 			$html .= '<li><a href="' . esc_url( $link[0] ) . '">' . esc_html( wp_strip_all_tags( $link[1] ) ) . '</a></li>';
 		}
 		return $html . '</ul>';
+	}
+
+	/**
+	 * Enlace de WhatsApp para el footer (solo se muestra en móvil). Número y mensaje de Click to Chat
+	 * (HoliThemes) si está instalado; si no, el número de los ajustes del plugin. Vacío si no hay número.
+	 */
+	public static function whatsapp_url() {
+		static $url = null;
+		if ( null !== $url ) {
+			return $url;
+		}
+		$url = '';
+		if ( ! FCM_Settings::get( 'clean_whatsapp' ) ) {
+			return $url;
+		}
+		$number = '';
+		$text   = '';
+		$ctc    = get_option( 'ht_ctc_chat_options' );
+		if ( is_array( $ctc ) ) {
+			$number = isset( $ctc['number'] ) ? (string) $ctc['number'] : '';
+			$text   = isset( $ctc['pre_filled'] ) ? (string) $ctc['pre_filled'] : '';
+		}
+		$number = preg_replace( '/\D+/', '', $number );
+		if ( strlen( $number ) < 8 ) {
+			$number = (string) FCM_Settings::get( 'whatsapp_number' );
+			$text   = '';
+		}
+		if ( strlen( $number ) < 8 || strlen( $number ) > 15 ) {
+			return $url;
+		}
+		$here = self::is_order_pay() ? home_url( '/' ) : wc_get_checkout_url();
+		$text = str_replace(
+			array( '[url]', '{url}', '{site}', '{title}' ),
+			array( esc_url_raw( $here ), esc_url_raw( $here ), get_bloginfo( 'name' ), wp_strip_all_tags( get_the_title() ) ),
+			wp_strip_all_tags( $text )
+		);
+		$url = 'https://wa.me/' . $number . ( '' !== trim( $text ) ? '?text=' . rawurlencode( $text ) : '' );
+		return (string) apply_filters( 'fcm_clean_checkout_whatsapp_url', $url );
+	}
+
+	public static function whatsapp_html() {
+		$url = self::whatsapp_url();
+		if ( ! $url ) {
+			return '';
+		}
+		return '<a class="fcm-clean-wa" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">'
+			. '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg>'
+			. '<span>' . esc_html__( 'Questions about your order? Message us', 'frucomedia-carrito-moderno' ) . '</span>'
+			. '<span class="screen-reader-text"> ' . esc_html__( '(WhatsApp, opens in a new tab)', 'frucomedia-carrito-moderno' ) . '</span>'
+			. '</a>';
 	}
 }
