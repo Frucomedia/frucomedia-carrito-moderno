@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.5.1
+- Checkout sin distracciones, ajustes tras probarlo en Bridge:
+  - Sin scroll horizontal en móvil (los selectores de país/provincia de select2 se salían del ancho).
+  - La barra de administración (solo la ven los administradores) ya no tapa la cabecera en Bridge, ni en escritorio ni en móvil.
+  - En móvil, el © del footer deja sitio a los botones flotantes (WhatsApp, reCAPTCHA).
+
 ## 1.5.0
 - **Checkout sin distracciones** (opción, desactivada por defecto): en el checkout y en el pago de pedidos pendientes se sustituyen la cabecera y el footer del tema por unos mínimos, como en Shopify: «‹ Volver al carrito», logo centrado y «Pago seguro»; abajo, enlaces legales y ©. El carrito y «Pedido recibido» no cambian.
 - Funciona con el checkout rediseñado del plugin y con el widget «Finalizar compra» de Elementor Pro.
