@@ -1,7 +1,7 @@
 # Cambios
 
 ## 1.6.1
-- WhatsApp del footer: el mensaje de Click to Chat conserva los saltos de línea.
+- WhatsApp del footer: el mensaje de Click to Chat conserva los saltos de línea (se perdían al escapar el enlace).
 - Actualizador: si una web comprobaba justo cuando la release aún no tenía el ZIP adjunto, no veía la versión nueva durante 1 hora; ahora vuelve a mirar a los 10 minutos.
 
 ## 1.6.0
