@@ -20,20 +20,35 @@ msgstr "Afegeix-lo aquí"
 msgid "Add one"
 msgstr "Afegeix una unitat"
 
+msgid "Appearance → Menus"
+msgstr "Aparença → Menús"
+
 msgid "Apply"
 msgstr "Aplica"
+
+msgid "Back to cart"
+msgstr "Torna a la cistella"
+
+msgid "Back to shop"
+msgstr "Torna a la botiga"
 
 msgid "Buttons, progress bar and details."
 msgstr "Botons, barra de progrés i detalls."
 
-msgid "CSS selector of the links that open the side cart instead of going to the cart page. Separate several with commas."
-msgstr "Selector CSS dels enllaços que obren la cistella lateral en lloc d'anar a la pàgina de la cistella. Separa'n diversos amb comes."
+msgid "Checkout logo"
+msgstr "Logotip del pagament"
+
+msgid "Choose image"
+msgstr "Tria una imatge"
 
 msgid "Close cart"
 msgstr "Tanca la cistella"
 
 msgid "Confirmation"
 msgstr "Confirmació"
+
+msgid "CSS selector of the links that open the side cart instead of going to the cart page. Separate several with commas."
+msgstr "Selector CSS dels enllaços que obren la cistella lateral en lloc d'anar a la pàgina de la cistella. Separa'n diversos amb comes."
 
 msgid "Deactivate “Pataliebres Modern Cart”: Frucomedia Carrito Moderno replaces it and keeps its settings."
 msgstr "Desactiva «Pataliebres Modern Cart»: Frucomedia Carrito Moderno el substitueix i en conserva els ajustos."
@@ -44,6 +59,12 @@ msgstr "Disseny"
 msgid "Discount"
 msgstr "Descompte"
 
+msgid "Distraction-free checkout"
+msgstr "Pagament sense distraccions"
+
+msgid "Distraction-free checkout: footer"
+msgstr "Pagament sense distraccions: peu"
+
 msgid "Don’t touch Elementor’s cart"
 msgstr "No toquis la cistella d'Elementor"
 
@@ -52,6 +73,10 @@ msgstr "Giny «Cistella del menú» d'Elementor"
 
 msgid "Enable the slide-out side cart"
 msgstr "Activa la cistella lateral lliscant"
+
+#, php-format
+msgid "Footer links: assign a menu to the “Distraction-free checkout: footer” location in %s. If none is assigned, the terms and privacy pages are shown."
+msgstr "Enllaços del peu: assigna un menú a la ubicació «Pagament sense distraccions: peu» a %s. Si no n'hi ha cap, es mostren les pàgines de condicions i privadesa."
 
 msgid "Frucomedia Carrito Moderno requires WooCommerce to be active."
 msgstr "Frucomedia Carrito Moderno necessita WooCommerce actiu."
@@ -77,6 +102,12 @@ msgstr "Si fas servir WP Rocket o una altra memòria cau, buida-la després de d
 msgid "Leave it empty to use the minimum amount of the “Free shipping” method in your WooCommerce shipping zones."
 msgstr "Deixa-ho buit per fer servir l'import mínim del mètode «Enviament gratuït» de les zones d'enviament de WooCommerce."
 
+msgid "Like Shopify: fewer exits while paying. Only on the checkout and on the payment page of pending orders; the cart and “Order received” keep the normal header."
+msgstr "Com Shopify: menys sortides mentre es paga. Només al pagament i a la pàgina de pagament de comandes pendents; la cistella i «Comanda rebuda» mantenen la capçalera normal."
+
+msgid "Logo"
+msgstr "Logotip"
+
 msgid "Main color"
 msgstr "Color principal"
 
@@ -89,6 +120,9 @@ msgstr "Import mínim (opcional):"
 msgid "Modern Cart"
 msgstr "Cistella moderna"
 
+msgid "On the checkout, replace the theme header and footer with a minimal one (logo, back to cart and secure payment)"
+msgstr "Al pagament, substitueix la capçalera i el peu del tema per uns de mínims (logotip, tornar a la cistella i pagament segur)"
+
 msgid "Open cart"
 msgstr "Obre la cistella"
 
@@ -97,6 +131,9 @@ msgstr "Obre-la automàticament en afegir un producte"
 
 msgid "Open this side cart instead of Elementor’s (side cart and dropdown)"
 msgstr "Obre aquesta cistella lateral en lloc de la d'Elementor (lateral i desplegable)"
+
+msgid "Optional. If empty, the site logo (Appearance → Customize) is used, or the site name."
+msgstr "Opcional. Si el deixes buit, es fa servir el logotip del lloc (Aparença → Personalitza) o el nom del lloc."
 
 msgid "Overrides the WooCommerce setting “Redirect to the cart page after successful addition”."
 msgstr "Té prioritat sobre l'opció de WooCommerce «Redirigeix a la pàgina de la cistella després d'afegir un producte»."
@@ -116,11 +153,17 @@ msgstr "Redissenya la pàgina de la cistella"
 msgid "Redesign the checkout page"
 msgstr "Redissenya la pàgina de finalitzar la compra"
 
+msgid "Remove"
+msgstr "Treu"
+
 msgid "Remove one"
 msgstr "Treu una unitat"
 
 msgid "Replace only Elementor’s “Side cart” type"
 msgstr "Substitueix només el tipus «Cistella lateral» d'Elementor"
+
+msgid "Secure payment"
+msgstr "Pagament segur"
 
 msgid "See options"
 msgstr "Veure opcions"
@@ -148,6 +191,9 @@ msgstr "Mostra els passos «Cistella → Dades → Pagament»"
 
 msgid "Side cart"
 msgstr "Cistella lateral"
+
+msgid "Skip to content"
+msgstr "Salta al contingut"
 
 msgid "Slide-out side cart, free shipping bar, in-cart recommendations and a mobile-first redesign of the classic WooCommerce cart and checkout."
 msgstr "Cistella lateral, barra d'enviament gratuït, recomanacions a la cistella i redisseny de la cistella i el pagament clàssics de WooCommerce pensat per a mòbil."
@@ -182,4 +228,3 @@ msgstr "Tens enviament gratuït!"
 
 msgid "Your cart"
 msgstr "La teva cistella"
-

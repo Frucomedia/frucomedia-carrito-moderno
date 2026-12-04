@@ -20,20 +20,35 @@ msgstr "Añádelo aquí"
 msgid "Add one"
 msgstr "Añadir una unidad"
 
+msgid "Appearance → Menus"
+msgstr "Apariencia → Menús"
+
 msgid "Apply"
 msgstr "Aplicar"
+
+msgid "Back to cart"
+msgstr "Volver al carrito"
+
+msgid "Back to shop"
+msgstr "Volver a la tienda"
 
 msgid "Buttons, progress bar and details."
 msgstr "Botones, barra de progreso y detalles."
 
-msgid "CSS selector of the links that open the side cart instead of going to the cart page. Separate several with commas."
-msgstr "Selector CSS de los enlaces que abrirán el carrito lateral en vez de ir a la página del carrito. Separa varios con comas."
+msgid "Checkout logo"
+msgstr "Logo del checkout"
+
+msgid "Choose image"
+msgstr "Elegir imagen"
 
 msgid "Close cart"
 msgstr "Cerrar carrito"
 
 msgid "Confirmation"
 msgstr "Confirmación"
+
+msgid "CSS selector of the links that open the side cart instead of going to the cart page. Separate several with commas."
+msgstr "Selector CSS de los enlaces que abrirán el carrito lateral en vez de ir a la página del carrito. Separa varios con comas."
 
 msgid "Deactivate “Pataliebres Modern Cart”: Frucomedia Carrito Moderno replaces it and keeps its settings."
 msgstr "Desactiva «Pataliebres Modern Cart»: Frucomedia Carrito Moderno lo sustituye y conserva sus ajustes."
@@ -44,6 +59,12 @@ msgstr "Diseño"
 msgid "Discount"
 msgstr "Descuento"
 
+msgid "Distraction-free checkout"
+msgstr "Checkout sin distracciones"
+
+msgid "Distraction-free checkout: footer"
+msgstr "Checkout sin distracciones: footer"
+
 msgid "Don’t touch Elementor’s cart"
 msgstr "No tocar el carrito de Elementor"
 
@@ -52,6 +73,10 @@ msgstr "Widget «Carrito del menú» de Elementor"
 
 msgid "Enable the slide-out side cart"
 msgstr "Activar el carrito lateral deslizante"
+
+#, php-format
+msgid "Footer links: assign a menu to the “Distraction-free checkout: footer” location in %s. If none is assigned, the terms and privacy pages are shown."
+msgstr "Enlaces del footer: asigna un menú a la ubicación «Checkout sin distracciones: footer» en %s. Si no hay ninguno, se muestran las páginas de condiciones y privacidad."
 
 msgid "Frucomedia Carrito Moderno requires WooCommerce to be active."
 msgstr "Frucomedia Carrito Moderno necesita WooCommerce activo."
@@ -77,6 +102,12 @@ msgstr "Si usas WP Rocket u otra caché, vacíala después de guardar."
 msgid "Leave it empty to use the minimum amount of the “Free shipping” method in your WooCommerce shipping zones."
 msgstr "Déjalo vacío para usar el mínimo del método «Envío gratuito» de tus zonas de envío de WooCommerce."
 
+msgid "Like Shopify: fewer exits while paying. Only on the checkout and on the payment page of pending orders; the cart and “Order received” keep the normal header."
+msgstr "Como Shopify: menos salidas mientras se paga. Solo en el checkout y en la página de pago de pedidos pendientes; el carrito y «Pedido recibido» mantienen la cabecera normal."
+
+msgid "Logo"
+msgstr "Logo"
+
 msgid "Main color"
 msgstr "Color principal"
 
@@ -89,6 +120,9 @@ msgstr "Importe mínimo (opcional):"
 msgid "Modern Cart"
 msgstr "Carrito moderno"
 
+msgid "On the checkout, replace the theme header and footer with a minimal one (logo, back to cart and secure payment)"
+msgstr "En el checkout, sustituir la cabecera y el footer del tema por unos mínimos (logo, volver al carrito y pago seguro)"
+
 msgid "Open cart"
 msgstr "Abrir carrito"
 
@@ -97,6 +131,9 @@ msgstr "Abrirlo automáticamente al añadir un producto"
 
 msgid "Open this side cart instead of Elementor’s (side cart and dropdown)"
 msgstr "Abrir este carrito lateral en vez del de Elementor (lateral y desplegable)"
+
+msgid "Optional. If empty, the site logo (Appearance → Customize) is used, or the site name."
+msgstr "Opcional. Si lo dejas vacío, se usa el logo del sitio (Apariencia → Personalizar) o el nombre del sitio."
 
 msgid "Overrides the WooCommerce setting “Redirect to the cart page after successful addition”."
 msgstr "Tiene prioridad sobre el ajuste de WooCommerce «Redirigir a la página del carrito tras añadir un producto»."
@@ -116,11 +153,17 @@ msgstr "Rediseñar la página del carrito"
 msgid "Redesign the checkout page"
 msgstr "Rediseñar la página de finalizar compra"
 
+msgid "Remove"
+msgstr "Quitar"
+
 msgid "Remove one"
 msgstr "Quitar una unidad"
 
 msgid "Replace only Elementor’s “Side cart” type"
 msgstr "Sustituir solo el tipo «Carrito lateral» de Elementor"
+
+msgid "Secure payment"
+msgstr "Pago seguro"
 
 msgid "See options"
 msgstr "Ver opciones"
@@ -148,6 +191,9 @@ msgstr "Mostrar los pasos «Carrito → Datos → Pago»"
 
 msgid "Side cart"
 msgstr "Carrito lateral"
+
+msgid "Skip to content"
+msgstr "Saltar al contenido"
 
 msgid "Slide-out side cart, free shipping bar, in-cart recommendations and a mobile-first redesign of the classic WooCommerce cart and checkout."
 msgstr "Carrito lateral, barra de envío gratis, recomendaciones en el carrito y rediseño del carrito y el checkout clásicos de WooCommerce pensado para móvil."
@@ -182,4 +228,3 @@ msgstr "¡Tienes envío gratis!"
 
 msgid "Your cart"
 msgstr "Tu carrito"
-

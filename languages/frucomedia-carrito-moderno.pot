@@ -15,19 +15,34 @@ msgstr ""
 msgid "Add one"
 msgstr ""
 
+msgid "Appearance → Menus"
+msgstr ""
+
 msgid "Apply"
+msgstr ""
+
+msgid "Back to cart"
+msgstr ""
+
+msgid "Back to shop"
 msgstr ""
 
 msgid "Buttons, progress bar and details."
 msgstr ""
 
-msgid "CSS selector of the links that open the side cart instead of going to the cart page. Separate several with commas."
+msgid "Checkout logo"
+msgstr ""
+
+msgid "Choose image"
 msgstr ""
 
 msgid "Close cart"
 msgstr ""
 
 msgid "Confirmation"
+msgstr ""
+
+msgid "CSS selector of the links that open the side cart instead of going to the cart page. Separate several with commas."
 msgstr ""
 
 msgid "Deactivate “Pataliebres Modern Cart”: Frucomedia Carrito Moderno replaces it and keeps its settings."
@@ -39,6 +54,12 @@ msgstr ""
 msgid "Discount"
 msgstr ""
 
+msgid "Distraction-free checkout"
+msgstr ""
+
+msgid "Distraction-free checkout: footer"
+msgstr ""
+
 msgid "Don’t touch Elementor’s cart"
 msgstr ""
 
@@ -46,6 +67,10 @@ msgid "Elementor “Menu Cart” widget"
 msgstr ""
 
 msgid "Enable the slide-out side cart"
+msgstr ""
+
+#, php-format
+msgid "Footer links: assign a menu to the “Distraction-free checkout: footer” location in %s. If none is assigned, the terms and privacy pages are shown."
 msgstr ""
 
 msgid "Frucomedia Carrito Moderno requires WooCommerce to be active."
@@ -72,6 +97,12 @@ msgstr ""
 msgid "Leave it empty to use the minimum amount of the “Free shipping” method in your WooCommerce shipping zones."
 msgstr ""
 
+msgid "Like Shopify: fewer exits while paying. Only on the checkout and on the payment page of pending orders; the cart and “Order received” keep the normal header."
+msgstr ""
+
+msgid "Logo"
+msgstr ""
+
 msgid "Main color"
 msgstr ""
 
@@ -84,6 +115,9 @@ msgstr ""
 msgid "Modern Cart"
 msgstr ""
 
+msgid "On the checkout, replace the theme header and footer with a minimal one (logo, back to cart and secure payment)"
+msgstr ""
+
 msgid "Open cart"
 msgstr ""
 
@@ -91,6 +125,9 @@ msgid "Open it automatically when a product is added"
 msgstr ""
 
 msgid "Open this side cart instead of Elementor’s (side cart and dropdown)"
+msgstr ""
+
+msgid "Optional. If empty, the site logo (Appearance → Customize) is used, or the site name."
 msgstr ""
 
 msgid "Overrides the WooCommerce setting “Redirect to the cart page after successful addition”."
@@ -111,10 +148,16 @@ msgstr ""
 msgid "Redesign the checkout page"
 msgstr ""
 
+msgid "Remove"
+msgstr ""
+
 msgid "Remove one"
 msgstr ""
 
 msgid "Replace only Elementor’s “Side cart” type"
+msgstr ""
+
+msgid "Secure payment"
 msgstr ""
 
 msgid "See options"
@@ -142,6 +185,9 @@ msgid "Show the “Cart → Details → Payment” steps"
 msgstr ""
 
 msgid "Side cart"
+msgstr ""
+
+msgid "Skip to content"
 msgstr ""
 
 msgid "Slide-out side cart, free shipping bar, in-cart recommendations and a mobile-first redesign of the classic WooCommerce cart and checkout."
@@ -176,4 +222,3 @@ msgstr ""
 
 msgid "Your cart"
 msgstr ""
-

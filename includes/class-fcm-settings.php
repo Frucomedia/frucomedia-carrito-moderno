@@ -31,6 +31,8 @@ class FCM_Settings {
 			'theme_strings'     => 1,
 			'elementor_cart'    => 'all',
 			'accent'            => '#111111',
+			'clean_checkout'    => 0,
+			'clean_logo'        => 0,
 		);
 	}
 
@@ -48,6 +50,17 @@ class FCM_Settings {
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 60 );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'admin_assets' ) );
+	}
+
+	/** Selector de imágenes de WordPress solo en la página de ajustes del plugin. */
+	public static function admin_assets( $hook ) {
+		if ( false === strpos( (string) $hook, 'fcm-carrito-moderno' ) || ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+		wp_enqueue_media();
+		$js = "jQuery(function($){var f;$('#fcm-logo-pick').on('click',function(e){e.preventDefault();if(f){f.open();return;}f=wp.media({title:$(this).data('title'),library:{type:'image'},multiple:false});f.on('select',function(){var a=f.state().get('selection').first().toJSON(),u=(a.sizes&&a.sizes.medium?a.sizes.medium.url:a.url);$('#fcm-logo-id').val(a.id);$('#fcm-logo-preview').empty().append($('<img>',{src:u,alt:''}).css({maxHeight:'52px',width:'auto'}));$('#fcm-logo-clear').show();});f.open();});$('#fcm-logo-clear').on('click',function(e){e.preventDefault();$('#fcm-logo-id').val('0');$('#fcm-logo-preview').empty();$(this).hide();});});";
+		wp_add_inline_script( 'media-editor', $js );
 	}
 
 	public static function menu() {
@@ -79,7 +92,7 @@ class FCM_Settings {
 	public static function sanitize( $input ) {
 		$input = is_array( $input ) ? $input : array();
 		$out   = array();
-		$bools = array( 'drawer', 'drawer_auto_open', 'stay_on_page', 'hide_added_notice', 'floating_button', 'shipping_bar', 'upsells', 'upsells_related', 'cart_style', 'checkout_style', 'steps', 'theme_strings' );
+		$bools = array( 'drawer', 'drawer_auto_open', 'stay_on_page', 'hide_added_notice', 'floating_button', 'shipping_bar', 'upsells', 'upsells_related', 'cart_style', 'checkout_style', 'steps', 'theme_strings', 'clean_checkout' );
 
 		foreach ( $bools as $b ) {
 			$out[ $b ] = empty( $input[ $b ] ) ? 0 : 1;
@@ -99,6 +112,9 @@ class FCM_Settings {
 
 		$accent        = isset( $input['accent'] ) ? sanitize_hex_color( $input['accent'] ) : '';
 		$out['accent'] = $accent ? $accent : '#111111';
+
+		$logo              = isset( $input['clean_logo'] ) ? absint( $input['clean_logo'] ) : 0;
+		$out['clean_logo'] = ( $logo && wp_attachment_is_image( $logo ) ) ? $logo : 0;
 
 		$el                    = isset( $input['elementor_cart'] ) ? sanitize_key( $input['elementor_cart'] ) : 'all';
 		$out['elementor_cart'] = in_array( $el, array( 'all', 'side', 'off' ), true ) ? $el : 'all';
@@ -175,6 +191,28 @@ class FCM_Settings {
 							<?php self::checkbox( 'cart_style', __( 'Redesign the cart page', 'frucomedia-carrito-moderno' ) ); ?><br>
 							<?php self::checkbox( 'checkout_style', __( 'Redesign the checkout page', 'frucomedia-carrito-moderno' ) ); ?><br>
 							<?php self::checkbox( 'steps', __( 'Show the “Cart → Details → Payment” steps', 'frucomedia-carrito-moderno' ) ); ?>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Distraction-free checkout', 'frucomedia-carrito-moderno' ); ?></th>
+						<td>
+							<?php self::checkbox( 'clean_checkout', __( 'On the checkout, replace the theme header and footer with a minimal one (logo, back to cart and secure payment)', 'frucomedia-carrito-moderno' ), __( 'Like Shopify: fewer exits while paying. Only on the checkout and on the payment page of pending orders; the cart and “Order received” keep the normal header.', 'frucomedia-carrito-moderno' ) ); ?>
+							<?php $logo = absint( self::get( 'clean_logo' ) ); ?>
+							<p style="margin-top:12px"><strong><?php esc_html_e( 'Logo', 'frucomedia-carrito-moderno' ); ?></strong></p>
+							<input type="hidden" id="fcm-logo-id" name="<?php echo esc_attr( self::OPTION ); ?>[clean_logo]" value="<?php echo esc_attr( $logo ); ?>">
+							<span id="fcm-logo-preview" style="display:inline-block;vertical-align:middle;margin-right:8px"><?php echo $logo ? wp_get_attachment_image( $logo, 'medium', false, array( 'style' => 'max-height:52px;width:auto' ) ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+							<button type="button" class="button" id="fcm-logo-pick" data-title="<?php esc_attr_e( 'Checkout logo', 'frucomedia-carrito-moderno' ); ?>"><?php esc_html_e( 'Choose image', 'frucomedia-carrito-moderno' ); ?></button>
+							<button type="button" class="button-link" id="fcm-logo-clear" <?php echo $logo ? '' : 'style="display:none"'; ?>><?php esc_html_e( 'Remove', 'frucomedia-carrito-moderno' ); ?></button>
+							<p class="description"><?php esc_html_e( 'Optional. If empty, the site logo (Appearance → Customize) is used, or the site name.', 'frucomedia-carrito-moderno' ); ?></p>
+							<p class="description">
+								<?php
+								printf(
+									/* translators: %s: link to Appearance → Menus */
+									esc_html__( 'Footer links: assign a menu to the “Distraction-free checkout: footer” location in %s. If none is assigned, the terms and privacy pages are shown.', 'frucomedia-carrito-moderno' ),
+									'<a href="' . esc_url( admin_url( 'nav-menus.php?action=locations' ) ) . '">' . esc_html__( 'Appearance → Menus', 'frucomedia-carrito-moderno' ) . '</a>'
+								);
+								?>
+							</p>
 						</td>
 					</tr>
 					<tr>
