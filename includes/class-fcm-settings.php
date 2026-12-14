@@ -129,8 +129,12 @@ class FCM_Settings {
 		$el                    = isset( $input['elementor_cart'] ) ? sanitize_key( $input['elementor_cart'] ) : 'all';
 		$out['elementor_cart'] = in_array( $el, array( 'all', 'side', 'off' ), true ) ? $el : 'all';
 
-		$attr                      = isset( $input['loop_swatches_attr'] ) ? sanitize_key( (string) $input['loop_swatches_attr'] ) : 'pa_color';
-		$out['loop_swatches_attr'] = ( 0 === strpos( $attr, 'pa_' ) ) ? $attr : 'pa_color';
+		$attr    = isset( $input['loop_swatches_attr'] ) ? (string) wp_unslash( $input['loop_swatches_attr'] ) : 'pa_color';
+		$allowed = array();
+		foreach ( wc_get_attribute_taxonomies() as $tax ) {
+			$allowed[] = wc_attribute_taxonomy_name( $tax->attribute_name );
+		}
+		$out['loop_swatches_attr'] = in_array( $attr, $allowed, true ) ? $attr : 'pa_color';
 		$out['loop_swatches_max']  = isset( $input['loop_swatches_max'] ) ? max( 1, min( 20, absint( $input['loop_swatches_max'] ) ) ) : 6;
 
 		self::$cache = null;

@@ -22,20 +22,27 @@ class FCM_Loop_Swatches {
 		foreach ( array( 'woocommerce_update_product', 'woocommerce_new_product', 'woocommerce_delete_product', 'woocommerce_trash_product' ) as $hook ) {
 			add_action( $hook, array( __CLASS__, 'flush_product' ) );
 		}
-		foreach ( array( 'woocommerce_update_product_variation', 'woocommerce_new_product_variation', 'woocommerce_delete_product_variation' ) as $hook ) {
+		foreach ( array( 'woocommerce_update_product_variation', 'woocommerce_new_product_variation', 'woocommerce_before_delete_product_variation', 'woocommerce_trash_product_variation' ) as $hook ) {
 			add_action( $hook, array( __CLASS__, 'flush_variation' ) );
 		}
 		add_action( 'woocommerce_variation_set_stock_status', array( __CLASS__, 'flush_variation' ) );
 		add_action( 'woocommerce_product_set_stock_status', array( __CLASS__, 'flush_product' ) );
-		add_action( 'edited_term', array( __CLASS__, 'flush_all' ) );
+		add_action( 'edited_term', array( __CLASS__, 'flush_term' ), 10, 3 );
+		add_action( 'delete_term', array( __CLASS__, 'flush_term' ), 10, 3 );
+		add_action( 'updated_term_meta', array( __CLASS__, 'flush_term_meta' ), 10, 2 );
+		add_action( 'added_term_meta', array( __CLASS__, 'flush_term_meta' ), 10, 2 );
+		add_action( 'woocommerce_attribute_updated', array( __CLASS__, 'flush_all' ) );
 		add_action( 'update_option_' . FCM_Settings::OPTION, array( __CLASS__, 'flush_all' ) );
+
+		// El shortcode se registra siempre para que, con la opción apagada, no salga «[fcm_colores]» como texto.
+		add_shortcode( 'fcm_colores', array( __CLASS__, 'shortcode' ) );
 
 		if ( ! FCM_Settings::get( 'loop_swatches' ) ) {
 			return;
 		}
 
-		add_action( 'woocommerce_after_shop_loop_item_title', array( __CLASS__, 'render_loop' ), 15 );
-		add_shortcode( 'fcm_colores', array( __CLASS__, 'shortcode' ) );
+		// Después de cerrar el enlace del producto (prioridad 5) y antes del botón de añadir (10): así no hay enlaces dentro de enlaces.
+		add_action( 'woocommerce_after_shop_loop_item', array( __CLASS__, 'render_loop' ), 7 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'assets' ), 20 );
 	}
 
@@ -55,13 +62,16 @@ class FCM_Loop_Swatches {
 	}
 
 	public static function shortcode( $atts ) {
+		if ( ! FCM_Settings::get( 'loop_swatches' ) ) {
+			return '';
+		}
 		$atts = shortcode_atts( array( 'id' => 0 ), $atts, 'fcm_colores' );
 		$id   = absint( $atts['id'] );
 		$p    = $id ? wc_get_product( $id ) : ( isset( $GLOBALS['product'] ) ? $GLOBALS['product'] : null );
 		if ( ! $p instanceof WC_Product && get_the_ID() ) {
 			$p = wc_get_product( get_the_ID() );
 		}
-		return $p instanceof WC_Product ? self::html( $p ) : '';
+		return ( $p instanceof WC_Product && $p->is_visible() ) ? self::html( $p ) : '';
 	}
 
 	/** Atributo configurado (taxonomía), p. ej. pa_color. */
@@ -97,10 +107,15 @@ class FCM_Loop_Swatches {
 			$order[ $t->slug ] = $t;
 		}
 
+		$children = $product->get_children();
+		if ( $children ) {
+			_prime_post_caches( $children, false, true );
+		}
 		$found = array();
-		foreach ( $product->get_children() as $vid ) {
+		foreach ( $children as $vid ) {
 			$v = wc_get_product( $vid );
-			if ( ! $v || ! $v->is_type( 'variation' ) || 'publish' !== $v->get_status() ) {
+			// Igual que la ficha: solo variaciones publicadas y con precio.
+			if ( ! $v || ! $v->is_type( 'variation' ) || ! $v->variation_is_visible() ) {
 				continue;
 			}
 			if ( $only_stock && ! $v->is_in_stock() ) {
@@ -112,27 +127,27 @@ class FCM_Loop_Swatches {
 				// Variación «cualquier color»: no se puede saber qué colores cubre; se ignora.
 				continue;
 			}
-			if ( ! isset( $found[ $slug ] ) ) {
-				$found[ $slug ] = (int) $v->get_image_id();
-			} elseif ( ! $found[ $slug ] && $v->get_image_id() ) {
-				$found[ $slug ] = (int) $v->get_image_id();
+			// Contexto «edit»: la imagen propia de la variación, sin heredar la del producto padre.
+			$img = (int) $v->get_image_id( 'edit' );
+			if ( ! isset( $found[ $slug ] ) || ( ! $found[ $slug ] && $img ) ) {
+				$found[ $slug ] = $img;
 			}
 		}
 
 		$out = array();
-		// Primero en el orden del producto; luego los que no estuvieran (datos antiguos).
-		$slugs = array_unique( array_merge( array_intersect( array_keys( $order ), array_keys( $found ) ), array_keys( $found ) ) );
-		foreach ( $slugs as $slug ) {
-			$term = isset( $order[ $slug ] ) ? $order[ $slug ] : get_term_by( 'slug', $slug, $tax );
-			if ( ! $term || is_wp_error( $term ) ) {
+		// En el orden del producto. Los colores que ya no están asignados al producto no salen (tampoco en la ficha).
+		foreach ( array_keys( $order ) as $slug ) {
+			if ( ! isset( $found[ $slug ] ) ) {
 				continue;
 			}
+			$term = $order[ $slug ];
 			$img_id = $found[ $slug ];
 			$row    = array(
 				'name'   => $term->name,
 				'url'    => add_query_arg( $attr_key, rawurlencode( $slug ), $product->get_permalink() ),
 				'img'    => '',
 				'srcset' => '',
+				'sizes'  => '',
 				'sw_img' => '',
 				'sw_col' => '',
 			);
@@ -141,6 +156,7 @@ class FCM_Loop_Swatches {
 				$src           = wp_get_attachment_image_src( $img_id, $size );
 				$row['img']    = $src ? $src[0] : '';
 				$row['srcset'] = (string) wp_get_attachment_image_srcset( $img_id, $size );
+				$row['sizes']  = (string) wp_get_attachment_image_sizes( $img_id, $size );
 			}
 			// Muestra del color: imagen del término (Variation Swatches y similares) o color hexadecimal.
 			$sw_img_id = absint( get_term_meta( $term->term_id, 'product_attribute_image', true ) );
@@ -166,7 +182,7 @@ class FCM_Loop_Swatches {
 		}
 		$max   = max( 1, (int) FCM_Settings::get( 'loop_swatches_max' ) );
 		$total = count( $data );
-		$html  = '<div class="fcm-swatches" aria-label="' . esc_attr__( 'Available colours', 'frucomedia-carrito-moderno' ) . '">';
+		$html  = '<div class="fcm-swatches" role="group" aria-label="' . esc_attr__( 'Available colours', 'frucomedia-carrito-moderno' ) . '">';
 		$i     = 0;
 		foreach ( $data as $row ) {
 			if ( $i >= $max ) {
@@ -175,20 +191,21 @@ class FCM_Loop_Swatches {
 			++$i;
 			$style = '';
 			if ( $row['sw_img'] ) {
-				$style = 'background-image:url(' . esc_url( $row['sw_img'] ) . ')';
+				$style = 'background-image:url("' . esc_url( $row['sw_img'] ) . '")';
 			} elseif ( $row['sw_col'] ) {
 				$style = 'background-color:' . $row['sw_col'];
 			}
 			$class = 'fcm-swatch' . ( $style ? '' : ' fcm-swatch--text' );
 			$html .= sprintf(
-				'<a class="%1$s" href="%2$s" title="%3$s" aria-label="%3$s"%4$s%5$s%6$s>%7$s</a>',
+				'<a class="%1$s" href="%2$s" title="%3$s" aria-label="%3$s"%4$s%5$s%6$s%8$s>%7$s</a>',
 				esc_attr( $class ),
 				esc_url( $row['url'] ),
 				esc_attr( $row['name'] ),
 				$style ? ' style="' . esc_attr( $style ) . '"' : '',
 				$row['img'] ? ' data-img="' . esc_url( $row['img'] ) . '"' : '',
 				$row['srcset'] ? ' data-srcset="' . esc_attr( $row['srcset'] ) . '"' : '',
-				$style ? '' : esc_html( $row['name'] )
+				$style ? '' : esc_html( $row['name'] ),
+				$row['sizes'] ? ' data-sizes="' . esc_attr( $row['sizes'] ) . '"' : ''
 			);
 		}
 		if ( $total > $max ) {
@@ -212,6 +229,21 @@ class FCM_Loop_Swatches {
 		$parent = wp_get_post_parent_id( absint( $variation_id ) );
 		if ( $parent ) {
 			self::flush_product( $parent );
+		}
+	}
+
+	/** Cambios en los términos del atributo configurado (nombre, slug, borrado). */
+	public static function flush_term( $term_id, $tt_id = 0, $taxonomy = '' ) {
+		if ( $taxonomy && $taxonomy === self::taxonomy() ) {
+			self::flush_all();
+		}
+	}
+
+	/** Cambios en la imagen, el color o el orden de un término del atributo. */
+	public static function flush_term_meta( $meta_id, $term_id ) {
+		$term = get_term( (int) $term_id );
+		if ( $term && ! is_wp_error( $term ) && $term->taxonomy === self::taxonomy() ) {
+			self::flush_all();
 		}
 	}
 
