@@ -14,6 +14,9 @@ Opción en **WooCommerce → Carrito moderno** (desactivada por defecto). En el 
 
 Si la web tenía «Pataliebres Modern Cart», se desactiva solo al activar este y conserva los ajustes. Después puedes borrarlo.
 
+## Colores en el listado
+Opción en **WooCommerce → Carrito moderno** (desactivada por defecto). Muestra los colores disponibles de cada producto variable debajo del producto en la tienda y las categorías (y en los widgets «Productos» y «Archivo de productos» de Elementor). Usa la imagen o el color de cada término del atributo (los mismos que Variation Swatches); si no tiene, muestra el nombre. En plantillas Loop de Elementor: shortcode `[fcm_colores]`. Tamaño y forma con variables CSS: `--fcm-sw-size`, `--fcm-sw-radius`, `--fcm-sw-align`.
+
 ## Actualizaciones
 Las webs consultan este repositorio cada 6 horas. Cuando hay una versión nueva aparece «Hay una nueva versión» en Plugins y se actualiza con el botón de siempre (o con las actualizaciones automáticas de WordPress si las activas para este plugin).
 

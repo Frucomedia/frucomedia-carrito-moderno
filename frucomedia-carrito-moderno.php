@@ -2,14 +2,14 @@
 /**
  * Plugin Name:       Frucomedia Carrito Moderno
  * Plugin URI:        https://github.com/Frucomedia/frucomedia-carrito-moderno
- * Description:       Carrito lateral, barra de envío gratis, recomendaciones en el carrito y rediseño del carrito y el checkout clásicos de WooCommerce, pensado para móvil.
- * Version:           1.6.1
+ * Description:       Carrito lateral, barra de envío gratis, recomendaciones en el carrito y rediseño del carrito y el checkout clásicos de WooCommerce y colores disponibles en el listado de productos, pensado para móvil.
+ * Version:           1.7.0
  * Author:            Frucomedia
  * Author URI:        https://www.frucomedia.com
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * WC requires at least: 7.0
- * WC tested up to:   10.3
+ * WC tested up to:   11.3
  * Text Domain:       frucomedia-carrito-moderno
  * Domain Path:       /languages
  * Update URI:        https://github.com/Frucomedia/frucomedia-carrito-moderno
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FCM_VERSION', '1.6.1' );
+define( 'FCM_VERSION', '1.7.0' );
 // Repositorio de GitHub del que se descargan las actualizaciones («usuario/repositorio»).
 if ( ! defined( 'FCM_GITHUB_REPO' ) ) {
 	define( 'FCM_GITHUB_REPO', 'Frucomedia/frucomedia-carrito-moderno' );
@@ -123,11 +123,13 @@ add_action(
 		require_once FCM_DIR . 'includes/class-fcm-drawer.php';
 		require_once FCM_DIR . 'includes/class-fcm-frontend.php';
 		require_once FCM_DIR . 'includes/class-fcm-clean-checkout.php';
+		require_once FCM_DIR . 'includes/class-fcm-loop-swatches.php';
 
 		FCM_Settings::init();
 		FCM_Drawer::init();
 		FCM_Frontend::init();
 		FCM_Clean_Checkout::init();
+		FCM_Loop_Swatches::init();
 	}
 );
 

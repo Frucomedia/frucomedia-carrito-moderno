@@ -35,6 +35,10 @@ class FCM_Settings {
 			'clean_logo'        => 0,
 			'clean_whatsapp'    => 1,
 			'whatsapp_number'   => '',
+			'loop_swatches'       => 0,
+			'loop_swatches_attr'  => 'pa_color',
+			'loop_swatches_stock' => 1,
+			'loop_swatches_max'   => 6,
 		);
 	}
 
@@ -94,7 +98,7 @@ class FCM_Settings {
 	public static function sanitize( $input ) {
 		$input = is_array( $input ) ? $input : array();
 		$out   = array();
-		$bools = array( 'drawer', 'drawer_auto_open', 'stay_on_page', 'hide_added_notice', 'floating_button', 'shipping_bar', 'upsells', 'upsells_related', 'cart_style', 'checkout_style', 'steps', 'theme_strings', 'clean_checkout', 'clean_whatsapp' );
+		$bools = array( 'drawer', 'drawer_auto_open', 'stay_on_page', 'hide_added_notice', 'floating_button', 'shipping_bar', 'upsells', 'upsells_related', 'cart_style', 'checkout_style', 'steps', 'theme_strings', 'clean_checkout', 'clean_whatsapp', 'loop_swatches', 'loop_swatches_stock' );
 
 		foreach ( $bools as $b ) {
 			$out[ $b ] = empty( $input[ $b ] ) ? 0 : 1;
@@ -124,6 +128,10 @@ class FCM_Settings {
 
 		$el                    = isset( $input['elementor_cart'] ) ? sanitize_key( $input['elementor_cart'] ) : 'all';
 		$out['elementor_cart'] = in_array( $el, array( 'all', 'side', 'off' ), true ) ? $el : 'all';
+
+		$attr                      = isset( $input['loop_swatches_attr'] ) ? sanitize_key( (string) $input['loop_swatches_attr'] ) : 'pa_color';
+		$out['loop_swatches_attr'] = ( 0 === strpos( $attr, 'pa_' ) ) ? $attr : 'pa_color';
+		$out['loop_swatches_max']  = isset( $input['loop_swatches_max'] ) ? max( 1, min( 20, absint( $input['loop_swatches_max'] ) ) ) : 6;
 
 		self::$cache = null;
 		return $out;
@@ -223,6 +231,23 @@ class FCM_Settings {
 									'<a href="' . esc_url( admin_url( 'nav-menus.php?action=locations' ) ) . '">' . esc_html__( 'Appearance → Menus', 'frucomedia-carrito-moderno' ) . '</a>'
 								);
 								?>
+							</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Colours in the product list', 'frucomedia-carrito-moderno' ); ?></th>
+						<td>
+							<?php self::checkbox( 'loop_swatches', __( 'Show the available colours under each variable product in the shop and categories', 'frucomedia-carrito-moderno' ), __( 'Each colour links to the product with that colour already chosen; on computers, hovering it shows the photo of that colour. In Elementor Loop templates use the [fcm_colores] shortcode.', 'frucomedia-carrito-moderno' ) ); ?><br>
+							<?php self::checkbox( 'loop_swatches_stock', __( 'Only colours with stock', 'frucomedia-carrito-moderno' ) ); ?>
+							<p style="margin-top:10px">
+								<label for="fcm-sw-attr"><?php esc_html_e( 'Attribute:', 'frucomedia-carrito-moderno' ); ?></label>
+								<select id="fcm-sw-attr" name="<?php echo esc_attr( $o ); ?>[loop_swatches_attr]">
+									<?php foreach ( wc_get_attribute_taxonomies() as $tax ) : $slug = wc_attribute_taxonomy_name( $tax->attribute_name ); ?>
+										<option value="<?php echo esc_attr( $slug ); ?>" <?php selected( self::get( 'loop_swatches_attr' ), $slug ); ?>><?php echo esc_html( $tax->attribute_label ); ?></option>
+									<?php endforeach; ?>
+								</select>
+								&nbsp; <label for="fcm-sw-max"><?php esc_html_e( 'Maximum shown:', 'frucomedia-carrito-moderno' ); ?></label>
+								<input type="number" min="1" max="20" id="fcm-sw-max" class="small-text" name="<?php echo esc_attr( $o ); ?>[loop_swatches_max]" value="<?php echo esc_attr( self::get( 'loop_swatches_max' ) ); ?>">
 							</p>
 						</td>
 					</tr>

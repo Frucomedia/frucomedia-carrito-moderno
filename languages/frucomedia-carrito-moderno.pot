@@ -237,3 +237,24 @@ msgstr ""
 
 msgid "Your cart"
 msgstr ""
+
+msgid "Available colours"
+msgstr ""
+
+msgid "Colours in the product list"
+msgstr ""
+
+msgid "Show the available colours under each variable product in the shop and categories"
+msgstr ""
+
+msgid "Each colour links to the product with that colour already chosen; on computers, hovering it shows the photo of that colour. In Elementor Loop templates use the [fcm_colores] shortcode."
+msgstr ""
+
+msgid "Only colours with stock"
+msgstr ""
+
+msgid "Attribute:"
+msgstr ""
+
+msgid "Maximum shown:"
+msgstr ""

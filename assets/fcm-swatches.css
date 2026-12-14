@@ -1,0 +1,8 @@
+/* Frucomedia Carrito Moderno · Colores en el listado */
+.fcm-swatches{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 2px;line-height:1}
+.woocommerce ul.products li.product .fcm-swatches,.elementor-widget-woocommerce-products .fcm-swatches,.elementor-widget-wc-archive-products .fcm-swatches{justify-content:var(--fcm-sw-align,center)}
+.fcm-swatch{display:block;width:var(--fcm-sw-size,16px);height:var(--fcm-sw-size,16px);border-radius:var(--fcm-sw-radius,2px);background-color:#eee;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);outline:1px solid transparent;outline-offset:2px;transition:outline-color .15s;text-decoration:none!important}
+.fcm-swatch:hover,.fcm-swatch:focus-visible,.fcm-swatch.is-active{outline-color:currentColor}
+.fcm-swatch--text{width:auto;height:auto;padding:3px 6px;font-size:11px;background:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.fcm-swatch-more{font-size:11px;line-height:16px;color:inherit;opacity:.7;text-decoration:none!important}
+.fcm-swatch-more:hover{opacity:1}

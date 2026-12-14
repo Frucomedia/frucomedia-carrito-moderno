@@ -1,5 +1,13 @@
 # Cambios
 
+## 1.7.0
+- **Colores en el listado** (opción, desactivada por defecto; WooCommerce → Carrito moderno): debajo de cada producto variable de la tienda, categorías, búsquedas y widgets de productos de Elementor salen los colores disponibles como cuadritos (imagen o color del término, compatible con Variation Swatches) con su nombre al pasar el ratón.
+  - Cada color enlaza a la ficha con ese color ya elegido.
+  - En ordenador, al pasar el ratón por un color se ve la foto de esa variación; en móvil el toque va directo a la ficha.
+  - Opciones: atributo (por defecto «Color»), solo colores con stock, máximo visible (+N para el resto).
+  - Shortcode `[fcm_colores]` para plantillas Loop de Elementor.
+  - Caché por producto que se borra sola al guardar el producto, sus variaciones o el stock, y al cambiar los términos o los ajustes.
+
 ## 1.6.1
 - WhatsApp del footer: el mensaje de Click to Chat conserva los saltos de línea (se perdían al escapar el enlace).
 - Actualizador: si una web comprobaba justo cuando la release aún no tenía el ZIP adjunto, no veía la versión nueva durante 1 hora; ahora vuelve a mirar a los 10 minutos.
