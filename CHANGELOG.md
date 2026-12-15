@@ -1,5 +1,8 @@
 # Cambios
 
+## 1.6.2
+- Mi cuenta: el icono del carrito abre el carrito lateral, como en el resto de la web (antes llevaba a la página del carrito).
+
 ## 1.6.1
 - WhatsApp del footer: el mensaje de Click to Chat conserva los saltos de línea (se perdían al escapar el enlace).
 - Actualizador: si una web comprobaba justo cuando la release aún no tenía el ZIP adjunto, no veía la versión nueva durante 1 hora; ahora vuelve a mirar a los 10 minutos.

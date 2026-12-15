@@ -35,12 +35,12 @@ class FCM_Drawer {
 		return is_admin() && ! wp_doing_ajax() ? $message : '';
 	}
 
-	/** El carrito lateral no se usa en carrito, checkout ni cuenta. */
+	/** El carrito lateral no se usa en el carrito ni en el checkout (en Mi cuenta sí: el icono del carrito lo abre). */
 	public static function enabled_here() {
 		if ( is_admin() || ! function_exists( 'is_cart' ) ) {
 			return false;
 		}
-		return ! ( is_cart() || is_checkout() || is_account_page() );
+		return ! ( is_cart() || is_checkout() );
 	}
 
 	/**
